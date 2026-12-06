@@ -1,5 +1,6 @@
 'use client'
 
+import { formatarPreco } from '@/lib/formatarPreco'
 import { useState, useEffect } from 'react'
 import { useCart } from '@/context/CartContext'
 import { useRouter } from 'next/navigation'
@@ -239,7 +240,7 @@ export default function Checkout() {
                 {montado && itens.map((item: any) => (
                     <div key={item.id} className="resumo-item">
                         <span>{item.nome} × {item.quantidade}</span>
-                        <span>{(item.preco * item.quantidade).toFixed(2)} €</span>
+                        <span>{formatarPreco(item.preco * item.quantidade)}</span>
                     </div>
                 ))}
                 {montado && transportadora && (
@@ -250,7 +251,7 @@ export default function Checkout() {
                 )}
                 <div className="resumo-total">
                     <span>Total</span>
-                    <span>{(montado ? (total + (transportadora === 'loja' ? 0 : transportadora === 'especial' ? 65 : transportadora ? 8.90 : 0)) : 0).toFixed(2)} €</span>
+                    <span>{formatarPreco(montado ? (total + (transportadora === 'loja' ? 0 : transportadora === 'especial' ? 65 : transportadora ? 8.90 : 0)) : 0)}</span>
                 </div>
             </div>
         </div>

@@ -1,5 +1,6 @@
 'use client'
 
+import { formatarPreco } from '@/lib/formatarPreco'
 import { useState, useEffect } from 'react'
 
 
@@ -84,7 +85,7 @@ export default function Admin() {
                 </div>
                 <div className="admin-stat-card">
                     <h3>Vendas Hoje</h3>
-                    <p>{totalVendasHoje.toFixed(2)} €</p>
+                    <p>{formatarPreco(totalVendasHoje)}</p>
                 </div>
                 <div className="admin-stat-card">
                     <h3>Pendentes</h3>

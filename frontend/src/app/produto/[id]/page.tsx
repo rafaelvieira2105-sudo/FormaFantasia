@@ -1,5 +1,6 @@
 'use client'
 
+import { formatarPreco } from '@/lib/formatarPreco'
 import { useState, useEffect } from 'react'
 import { useCart } from '@/context/CartContext'
 import { useWishList } from '@/context/WishListContext'
@@ -99,7 +100,7 @@ export default function Produto({ params }: { params: { id: string } }) {
                         <h1>{produto?.nome}</h1>
                         <p>Ref. {produto?.referencia}</p>
                         <div className="produto-preco">
-                            <span className="preco-valor">{Number(produto?.preco).toFixed(2)} €</span>
+                            <span className="preco-valor">{formatarPreco(produto?.preco)}</span>
                             <span className="preco-iva">(IVA incluído)</span>
                         </div>
                         <div className="produto-quantidade">

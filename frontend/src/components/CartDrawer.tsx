@@ -1,5 +1,6 @@
 'use client'
 
+import { formatarPreco } from '@/lib/formatarPreco'
 import { useCart } from '@/context/CartContext'
 import { useState, useEffect } from 'react'
 
@@ -41,7 +42,7 @@ export default function CartDrawer() {
                 <div className="cart-footer">
                     <div className="cart-total">
                         <span>Total</span>
-                        <span>{total.toFixed(2)} €</span>
+                        <span>{formatarPreco(total)}</span>
                     </div>
                     <button className="btn-auth" onClick={async () => {
                         const res = await fetch('/api/Utilizadores/auth', { credentials: 'include' })

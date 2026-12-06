@@ -2553,3 +2553,19 @@ body {
 }
 .product-card-img { background: #fff; }
 .produto-imagem { background: #fff; }
+
+.product-card-img .icon-btn {
+  opacity: 1;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .18);
+}
+
+.product-card-img .icon-btn {
+  opacity: 1 !important;
+}
+
+.product-card-img .icon-btn {
+  color: var(--navy);
+}
+.product-card-img .icon-btn:hover {
+  color: var(--gold);
+}

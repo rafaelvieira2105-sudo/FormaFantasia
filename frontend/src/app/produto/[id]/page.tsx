@@ -18,7 +18,7 @@ export default function Produto({ params }: { params: { id: string } }) {
     const [largura, setLargura] = useState(0)
     const [altura, setAltura] = useState(0)
     const [resultado, setResultado] = useState(0)
-    const mostrarCalculadora = ['papel-de-parede', 'vinil', 'vinil-decorativo'].includes(produto?.categoria.slug)
+    const mostrarCalculadora = false
     const router = useRouter()
 
 

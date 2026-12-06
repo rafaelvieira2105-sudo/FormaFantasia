@@ -153,7 +153,7 @@ export default function Novo() {
                 <div className="form-group">
                     <label>Foto do Produto</label>
                     {fotoUrl && (
-                        <img src={fotoUrl} alt="Preview" style={{ width: '100%', maxHeight: '200px', objectFit: 'cover', borderRadius: '8px', marginBottom: '.75rem' }} />
+                        <img src={fotoUrl} alt="Preview" style={{ width: '100%', maxHeight: '200px', objectFit: 'contain', borderRadius: '8px', marginBottom: '.75rem' }} />
                     )}
                     <input
                         type="file"

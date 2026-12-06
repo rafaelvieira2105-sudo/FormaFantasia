@@ -9,6 +9,31 @@ import FormularioCartao from '@/components/FormularioCartao'
 
 const stripePromise = loadStripe('pk_test_51U7MxMEkqJXuZRLLzV93eaPRk4ygB6QnKyBoIcmIwOhIkfQe229eUYi2FtoSqdOl82HRFBfw0K3VytxPMn9KZdgH00bHBr5JSI')  // a tua publishable key
 
+function Campo({ id, label, valor, onChange, erro, obrigatorio = true }: {
+    id: string
+    label: string
+    valor: string
+    onChange: (v: string) => void
+    erro?: string
+    obrigatorio?: boolean
+}) {
+    return (
+        <div className="form-group" id={`campo-${id}`}>
+            <label>
+                {label}
+                {obrigatorio && <span style={{ color: '#c0392b' }}> *</span>}
+            </label>
+            <input
+                type="text"
+                value={valor}
+                onChange={(e) => onChange(e.target.value)}
+                style={erro ? { borderColor: '#c0392b' } : undefined}
+            />
+            {erro && <span style={{ color: '#c0392b', fontSize: '12px' }}>{erro}</span>}
+        </div>
+    )
+}
+
 export default function Checkout() {
 
     const [email, setEmail] = useState('')
@@ -28,6 +53,7 @@ export default function Checkout() {
     const [montado, setMontado] = useState(false)
     const [stripeClientSecret, setStripeClientSecret] = useState('')
     const [encomendaId, setEncomendaId] = useState<number>(0)
+    const [erros, setErros] = useState<Record<string, string>>({})
 
     const { itens, total, limparCarrinho } = useCart()
 
@@ -61,18 +87,24 @@ export default function Checkout() {
             return
         }
 
-        if (!email || !primeiroNome || !ultimoNome || !morada || !localidade || !codPostal || !pais || !telemovel) {
-            alert('Preencha os campos obrigatórios!')
-            return
-        }
+        const novosErros: Record<string, string> = {}
+        if (!primeiroNome.trim()) novosErros.primeiroNome = 'Indique o primeiro nome'
+        if (!ultimoNome.trim()) novosErros.ultimoNome = 'Indique o último nome'
+        if (!email.trim()) novosErros.email = 'Indique o email'
+        else if (!/^\S+@\S+\.\S+$/.test(email)) novosErros.email = 'Email inválido'
+        if (!telemovel.trim()) novosErros.telemovel = 'Indique o telemóvel'
+        if (!morada.trim()) novosErros.morada = 'Indique a rua'
+        if (!localidade.trim()) novosErros.localidade = 'Indique a localidade'
+        if (!pais.trim()) novosErros.pais = 'Indique o país'
+        if (!codPostal.trim()) novosErros.codPostal = 'Indique o código postal'
+        if (!transportadora) novosErros.transportadora = 'Selecione uma transportadora'
+        if (!pagamento) novosErros.pagamento = 'Selecione um método de pagamento'
+        if (!termos) novosErros.termos = 'Tem de aceitar os termos e condições'
 
-        if (!termos) {
-            alert('Confirme os termos e condições')
-            return
-        }
-
-        if (!transportadora) {
-            alert('Selecciona uma transportadora!')
+        setErros(novosErros)
+        const primeiroErro = Object.keys(novosErros)[0]
+        if (primeiroErro) {
+            document.getElementById(`campo-${primeiroErro}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
             return
         }
 
@@ -118,82 +150,19 @@ export default function Checkout() {
     return (
         <div className="checkout-container">
             <div className="checkout-form">
-                <div className="form-group">
-                    <label>Primeiro Nome</label>
-                    <input
-                        type="text"
-                        value={primeiroNome}
-                        onChange={(e) => setPrimeiroNome(e.target.value)}
-                    />
-                </div>
-                <div className="form-group">
-                    <label>Último Nome</label>
-                    <input
-                        type="text"
-                        value={ultimoNome}
-                        onChange={(e) => setUltimoNome(e.target.value)}
-                    />
-                </div>
-                <div className="form-group">
-                    <label>Email</label>
-                    <input
-                        type="text"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                    />
-                </div>
-                <div className="form-group">
-                    <label>Telemóvel</label>
-                    <input
-                        type="text"
-                        value={telemovel}
-                        onChange={(e) => setTelemovel(e.target.value)}
-                    />
-                </div>
-                <div className="form-group">
-                    <label>Rua</label>
-                    <input
-                        type="text"
-                        value={morada}
-                        onChange={(e) => setMorada(e.target.value)}
-                    />
-                </div>
-                <div className="form-group">
-                    <label>Localidade</label>
-                    <input
-                        type="text"
-                        value={localidade}
-                        onChange={(e) => setLocalidade(e.target.value)}
-                    />
-                </div>
-                <div className="form-group">
-                    <label>País</label>
-                    <input
-                        type="text"
-                        value={pais}
-                        onChange={(e) => setPais(e.target.value)}
-                    />
-                </div>
-                <div className="form-group">
-                    <label>Código Postal</label>
-                    <input
-                        type="text"
-                        value={codPostal}
-                        onChange={(e) => setCodPostal(e.target.value)}
-                    />
-                </div>
-                <div className="form-group">
-                    <label>Nº da Porta/Apartamento/Loja</label>
-                    <input
-                        type="text"
-                        value={notas}
-                        onChange={(e) => setNotas(e.target.value)}
-                    />
-                </div>
-                <div className="pagamento-opcoes">
+                <Campo id="primeiroNome" label="Primeiro Nome" valor={primeiroNome} onChange={setPrimeiroNome} erro={erros.primeiroNome} />
+                <Campo id="ultimoNome" label="Último Nome" valor={ultimoNome} onChange={setUltimoNome} erro={erros.ultimoNome} />
+                <Campo id="email" label="Email" valor={email} onChange={setEmail} erro={erros.email} />
+                <Campo id="telemovel" label="Telemóvel" valor={telemovel} onChange={setTelemovel} erro={erros.telemovel} />
+                <Campo id="morada" label="Rua" valor={morada} onChange={setMorada} erro={erros.morada} />
+                <Campo id="localidade" label="Localidade" valor={localidade} onChange={setLocalidade} erro={erros.localidade} />
+                <Campo id="pais" label="País" valor={pais} onChange={setPais} erro={erros.pais} />
+                <Campo id="codPostal" label="Código Postal" valor={codPostal} onChange={setCodPostal} erro={erros.codPostal} />
+                <Campo id="notas" label="Nº da Porta/Apartamento/Loja" valor={notas} onChange={setNotas} obrigatorio={false} />
+                <div className="pagamento-opcoes" id="campo-pagamento">
                     <h3 style={{ marginBottom: '1rem', fontFamily: 'Cormorant Garamond, serif', fontSize: '20px', fontWeight: 600, color: 'var(--navy)' }}>
                         Método de Pagamento
-                    </h3>
+                    </h3>{erros.pagamento && <span style={{ color: '#c0392b', fontSize: '12px' }}>{erros.pagamento}</span>}
                     {[
                         { value: 'mbway', label: 'MB Way', img: '/pagamento/mbway.png' },
                         { value: 'multibanco', label: 'Multibanco', img: '/pagamento/multibanco.png' },
@@ -219,10 +188,10 @@ export default function Checkout() {
                         </label>
                     ))}
                 </div>
-                <div className="pagamento-opcoes">
+                <div className="pagamento-opcoes" id="campo-transportadora">
                     <h3 style={{ marginBottom: '1rem', fontFamily: 'Cormorant Garamond, serif', fontSize: '20px', fontWeight: 600, color: 'var(--navy)' }}>
                         Transportadora
-                    </h3>
+                    </h3>{erros.transportadora && <span style={{ color: '#c0392b', fontSize: '12px'}}>{erros.transportadora}</span>}
                     {[
                         { value: 'ctt_envialia', label: 'CTT / Envialia', preco: '8,90 €', prazo: 'Portugal Continental', img: '/pagamento/ctt.png' },
                         { value: 'loja', label: 'Levantar em Loja', preco: 'Grátis', prazo: 'Figueira da Foz', img: '/pagamento/ff.png' },
@@ -251,14 +220,11 @@ export default function Checkout() {
                         </label>
                     ))}
                 </div>
-                <div className="termos-check">
-                    <input
-                        type="checkbox"
-                        checked={termos}
-                        onChange={(e) => setTermos(e.target.checked)}
-                    />
-                    <label> Aceito os termos e condições</label>
+                <div className="termos-check" id="campo-termos">
+                    <input type="checkbox" checked={termos} onChange={(e) => setTermos(e.target.checked)} />
+                    <label> Aceito os <a href="/condicoes" target="_blank" style={{ textDecoration: 'underline' }}>termos e condições</a></label>
                 </div>
+                {erros.termos && <span style={{ color: '#c0392b', fontSize: '12px' }}>{erros.termos}</span>}
                 <div className="final-btn">
                     <button className="btn-auth" onClick={confirmarEncomenda}>Finalizar Encomenda</button>
                 </div>

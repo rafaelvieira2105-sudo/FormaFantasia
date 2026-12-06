@@ -173,7 +173,7 @@ export default function Cliente() {
                                             <td>{new Date(e.data).toLocaleDateString('pt-PT')}</td>
                                             <td>{e.total} €</td>
                                             <td>{e.estado}</td>
-                                            <td><a href={`/conta/encomendas/${e.id}`}>Ver</a></td>
+                                            <td><a href={`/conta/${e.id}`}>Ver</a></td>
                                         </tr>
                                     ))}
                                 </tbody>

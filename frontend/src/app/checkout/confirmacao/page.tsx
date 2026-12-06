@@ -39,7 +39,7 @@ function ConfirmacaoConteudo() {
       )}
 
       <p>Receberá um email com confirmação da sua encomenda.</p>
-      <a href="/conta/encomendas" className="btn-auth">Ver encomendas</a>
+      <a href="/conta" className="btn-auth">Ver encomendas</a>
       <a href="/" className="btn-auth">Voltar à página inicial</a>
     </div>
   )

@@ -72,7 +72,7 @@ export default function CategoriasDestaque() {
                         <div key={p.id} className="product-card">
                             <div className="product-card-img">
                                 {p.fotoUrl ? (
-                                    <img src={p.fotoUrl} alt={p.nome} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                    <img src={p.fotoUrl} alt={p.nome} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                                 ) : (
                                     <div style={{ width: '100%', height: '100%', background: 'var(--cream-dark)' }} />
                                 )}

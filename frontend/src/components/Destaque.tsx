@@ -44,7 +44,7 @@ export default function Destaque() {
                 {destaque?.[0] && (
                     <a href={`/produto/${destaque[0].id}`} className="highlight-card">
                         {destaque[0].fotoUrl && (
-                            <img src={destaque[0].fotoUrl} alt={destaque[0].nome} style={{ width: '100%', height: '180px', objectFit: 'cover', borderRadius: '8px', marginBottom: '1rem' }} />
+                            <img src={destaque[0].fotoUrl} alt={destaque[0].nome} style={{ width: '100%', height: '180px', objectFit: 'contain', borderRadius: '8px', marginBottom: '1rem' }} />
                         )}
                         <span className="highlight-badge badge-new">Em Destaque</span>
                         <h3>{destaque[0].nome}</h3>

@@ -45,6 +45,18 @@ public class ProdutosController : ControllerBase
         return Ok(produto);
     }
 
+    [HttpGet("{id}/fotos")]
+    public IActionResult GetFotos(int id)
+    {
+        var fotos = _context.FotosProduto
+            .Where(f => f.ProdutoId == id)
+            .OrderByDescending(f => f.Principal)
+            .ThenBy(f => f.Id)
+            .Select(f => f.CaminhoFicheiro)
+            .ToList();
+        return Ok(fotos);
+    }
+
     // POST /api/Produtos
     [HttpPost]
     [Authorize(Roles = "Admin")]

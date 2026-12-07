@@ -75,7 +75,7 @@ export default function Cliente() {
 
     async function doLogout() {
         await fetch('/api/Utilizadores/logout-api', { method: 'POST', credentials: 'include' })
-        router.push('/')
+        localStorage.removeItem('ff_cart'); localStorage.removeItem('ff_wishlist'); window.location.href = '/'
     }
 
     return (

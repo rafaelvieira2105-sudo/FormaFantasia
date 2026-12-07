@@ -43,7 +43,7 @@ export default function Header() {
     async function doLogout() {
         await fetch('/api/Utilizadores/logout-api', { method: 'POST', credentials: 'include' })
         setPerfil(null)
-        router.push('/')
+        localStorage.removeItem('ff_cart'); localStorage.removeItem('ff_wishlist'); window.location.href = '/'
     }
 
     function doPesquisa(){

@@ -1,5 +1,6 @@
 'use client'
 
+import { formatarPreco } from '@/lib/formatarPreco'
 import { useState, useEffect } from 'react'
 
 export default function Detalhes({ params }: { params: { id: string } }) {
@@ -18,7 +19,7 @@ export default function Detalhes({ params }: { params: { id: string } }) {
             <div>
                 <p>Data: {new Date(encomenda?.data).toLocaleDateString('pt-PT')}</p>
                 <p>Estado: {encomenda?.estado}</p>
-                <p>Total: {encomenda?.total} €</p>
+                <p>Total: {formatarPreco(encomenda?.total)}</p>
             </div>
             <table>
                 <thead>
@@ -33,7 +34,7 @@ export default function Detalhes({ params }: { params: { id: string } }) {
                         <tr key={item.id}>
                             <td>{item.produto?.nome}</td>
                             <td>{item.quantidade}</td>
-                            <td>{item.precoUnitario}</td>
+                            <td>{formatarPreco(item.precoUnitario)}</td>
                         </tr>
                     ))}
                 </tbody>

@@ -1,5 +1,6 @@
 'use client'
 
+import { formatarPreco } from '@/lib/formatarPreco'
 import { useState, useEffect, use } from 'react'
 import { useRouter } from 'next/navigation'
 
@@ -171,7 +172,7 @@ export default function Cliente() {
                                         <tr key={e.id}>
                                             <td>#{e.id}</td>
                                             <td>{new Date(e.data).toLocaleDateString('pt-PT')}</td>
-                                            <td>{e.total} €</td>
+                                            <td>{formatarPreco(e.total)}</td>
                                             <td>{e.estado}</td>
                                             <td><a href={`/conta/${e.id}`}>Ver</a></td>
                                         </tr>
